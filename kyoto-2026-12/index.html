@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교토 2박 3일</title>
+<meta name="claude:search" content="A three-day winter travel itinerary for Kyoto with a final move to Osaka, laid out as hour-by-hour timetables with large times, a reservation checklist you can tick, taxi fare estimates, opening hours and Japanese addresses to show a taxi driver. Indigo and vermilion with a snowy mountain and pagoda illustration. Also known as a trip planner, travel schedule or 여행 일정표.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel: calm, wintry, clear at a glance on a phone
+   IDEA a Japanese rail timetable card: big hanging times, station-like stops, stamped reservations
+   PICTURE winter Kyoto band: layered snowy mountains of Ohara, a pagoda, the three-day route as stops
+   COLOUR white ground, ai-zome indigo dominant, torii vermilion accent, snow-white; night = same at dusk
+   TYPE Gowun Batang for titles and times + Noto Sans KR text, Noto Sans JP for addresses
+   LAYOUT indigo band with title and 3 day stops; sticky section links; sections full width, stacking under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#171a26,#e9ecf4);--mute:light-dark(#5b6275,#9aa3b8);--ind:light-dark(#1d3666,#1a2c52);--ind2:light-dark(#2c4e8f,#5d82c9);--ver:light-dark(#cf3a1f,#ff6a4a);--pan:light-dark(#eef2f9,#161d2e);--line:light-dark(#d9dfeb,#2a3348);--snow:#f4f7fc}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.t{font-family:"Gowun Batang","Noto Serif KR",serif;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:0 0 6px}
+h3{font-size:19px;margin:28px 0 10px}
+p{margin:0 0 10px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.hero{background:var(--ind);color:var(--snow);position:relative;overflow:hidden;padding-bottom:0}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.05;margin:0 0 10px;position:relative}
+.hero .sub{font-size:17px;opacity:.9;position:relative;max-width:40em}
+.scene{display:block;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));height:clamp(150px,22vw,230px);margin-top:12px}
+.route{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:-6px;background:var(--snow);color:#171a26;border-radius:14px 14px 0 0;padding:20px 18px 18px}
+.route::before{content:"";position:absolute;left:calc(16.6% + 9px);right:calc(16.6% + 9px);top:31px;height:5px;background:var(--ver);border-radius:3px}
+.stop{position:relative;text-align:center;padding:0 6px;color:inherit;text-decoration:none}
+.stop i{display:block;width:22px;height:22px;margin:0 auto 8px;border-radius:50%;background:#fff;border:5px solid var(--ver)}
+.stop b{display:block;font-size:13px;color:#cf3a1f}
+.stop strong{display:block;font:700 19px/1.25 "Gowun Batang",serif}
+.stop span{display:block;font-size:14px;color:#4b5266}
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1180px;margin:0 auto;scrollbar-width:none}
+nav.links a{flex:none;padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.links a:hover,nav.links a:focus-visible{background:var(--pan);outline:none}
+.lead{color:var(--mute);margin-bottom:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--pan);border-radius:12px;padding:18px}
+.card h3{margin:0 0 10px;font-size:20px}
+.card .d{color:var(--ver);font-weight:700;font-size:14px}
+.slot{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.slot em{font-style:normal;color:var(--mute);font-size:14px}
+.hl{font-weight:700;color:var(--ind2)}
+.res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res li{background:var(--pan);border-radius:12px;padding:16px 16px 16px 60px;position:relative}
+.res input{position:absolute;left:16px;top:16px;width:28px;height:28px;accent-color:var(--ver);cursor:pointer}
+.res label{font-weight:700;display:block;cursor:pointer;padding-right:4px}
+.res .how{margin:4px 0 2px}
+.res .memo{color:var(--mute);font-size:14px;margin:0}
+.res li.done label{text-decoration:line-through;text-decoration-color:var(--ver)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--ver);color:#fff;margin-left:6px;vertical-align:2px}
+.tag.opt{background:var(--mute)}
+.note{font-size:15px;color:var(--mute);margin-top:12px}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.box{border:2px solid var(--ind2);border-radius:12px;padding:16px 18px}
+.box h3{margin:0 0 8px}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin:6px 0}
+.box.warn{border-color:var(--ver)}
+.dayhead{background:var(--ind);color:var(--snow)}
+.dayhead .d{color:#ffb3a2;font-weight:700}
+.dayhead h2{margin:4px 0 0}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl .time{font:700 26px/1.1 "Gowun Batang",serif;color:var(--ind2);white-space:nowrap;text-align:right}
+.tl .time small{display:block;font:500 13px "Noto Sans KR",sans-serif;color:var(--mute)}
+.tl .pl{font-weight:700;font-size:18px}
+.tl .mv{display:inline-block;font-size:13px;background:var(--pan);border-radius:999px;padding:1px 10px;margin:4px 0 4px;color:var(--mute)}
+.tl .mm{margin:2px 0 0}
+.tl li.key .time{color:var(--ver)}
+.tl li.key .pl::after{content:"예약";font:700 12px "Noto Sans KR";color:#fff;background:var(--ver);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td b{white-space:nowrap}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{border-top:2px solid var(--ink);font-weight:700}
+.ok{color:var(--ind2);font-weight:700}
+.no{color:var(--ver);font-weight:700}
+.dinner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dinner .card{position:relative}
+.dinner .card.top{outline:2px solid var(--ver)}
+.dinner .k{font-size:13px;color:var(--ver);font-weight:700}
+.dinner h3{margin:2px 0 4px}
+.dinner .ja{font-family:"Noto Sans JP",sans-serif;font-size:14px;color:var(--mute)}
+.dinner dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:15px}
+.dinner dt{color:var(--mute)}
+.dinner dd{margin:0}
+.addr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.ad{background:var(--pan);border:0;border-radius:12px;padding:14px 16px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.ad:hover,.ad:focus-visible{outline:2px solid var(--ind2)}
+.ad b{display:block}
+.ad span{display:block;font:500 16px/1.5 "Noto Sans JP",sans-serif;margin-top:4px}
+.show{position:fixed;inset:0;z-index:20;background:#fff;color:#111;display:none;flex-direction:column;justify-content:center;padding:24px;gap:18px}
+.show.on{display:flex}
+.show .n{font-size:18px;color:#555}
+.show .j{font:500 clamp(28px,7vw,54px)/1.4 "Noto Sans JP",sans-serif;word-break:break-all}
+.show .bt{display:flex;gap:10px;flex-wrap:wrap}
+.show button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #1d3666;background:#fff;color:#1d3666;cursor:pointer}
+.show button.p{background:#1d3666;color:#fff}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.dinner{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.route{padding:16px 6px}.stop strong{font-size:16px}.stop span{font-size:13px}
+.tl li{grid-template-columns:4.6em minmax(0,1fr);gap:12px}.tl .time{font-size:21px}
+table{font-size:14px}th,td{padding:8px 6px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}
+.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px}
+.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.flake{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(220px)}}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <h1>교토 2박 3일</h1>
+  <p class="sub">12월 25일(금) ~ 27일(일) · ROKU KYOTO 2박 → 27일 오사카 월도프 아스토리아로 이동</p>
+ </div>
+ <svg class="scene" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a68a6"/><stop offset="1" stop-color="#2a477f"/></linearGradient>
+   <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4f8c"/><stop offset="1" stop-color="#1d3666"/></linearGradient>
+   <circle id="f" r="2.4" fill="#fff" opacity=".8"/>
+  </defs>
+  <circle cx="980" cy="58" r="30" fill="#f4f7fc" opacity=".9"/>
+  <path d="M0 150 C120 80 220 70 330 120 S520 60 640 110 S860 50 980 105 S1140 80 1200 100 V230 H0Z" fill="url(#m1)" opacity=".7"/>
+  <path d="M250 96 L300 112 L270 118Z M600 86 L640 110 L612 112Z M930 70 L980 105 L950 104Z" fill="#f4f7fc" opacity=".85"/>
+  <path d="M0 190 C160 130 300 140 430 170 S700 120 840 160 S1080 140 1200 165 V230 H0Z" fill="url(#m2)"/>
+  <g transform="translate(760 70)" fill="#11203f">
+   <rect x="34" y="-10" width="2" height="18"/>
+   <path d="M10 8 H60 L70 16 H0Z"/><rect x="20" y="16" width="30" height="16"/>
+   <path d="M6 32 H64 L76 41 H-6Z"/><rect x="18" y="41" width="34" height="18"/>
+   <path d="M2 59 H68 L82 69 H-12Z"/><rect x="16" y="69" width="38" height="20"/>
+   <path d="M-2 89 H72 L88 100 H-18Z"/><rect x="14" y="100" width="42" height="40"/>
+  </g>
+  <path d="M0 214 C200 196 420 200 600 210 S1000 200 1200 208 V230 H0Z" fill="#f4f7fc"/>
+  <g id="snow">
+   <use href="#f" x="80" y="20" class="flake"/><use href="#f" x="210" y="50" class="flake" style="animation-delay:-3s"/>
+   <use href="#f" x="350" y="10" class="flake" style="animation-delay:-6s"/><use href="#f" x="480" y="70" class="flake" style="animation-delay:-1s"/>
+   <use href="#f" x="620" y="30" class="flake" style="animation-delay:-4s"/><use href="#f" x="880" y="15" class="flake" style="animation-delay:-7s"/>
+   <use href="#f" x="1060" y="40" class="flake" style="animation-delay:-2s"/><use href="#f" x="1150" y="80" class="flake" style="animation-delay:-5s"/>
+  </g>
+ </svg>
+ <div class="wrap">
+  <div class="route">
+   <a class="stop" href="#day1"><i></i><b>DAY 1 · 12/25(금)</b><strong>MOTOI 18:30</strong><span>공방·편집숍 돌고 프렌치 디너</span></a>
+   <a class="stop" href="#day2"><i></i><b>DAY 2 · 12/26(토)</b><strong>오하라 + 고쇼</strong><span>산젠인·호센인 → 교토 고쇼</span></a>
+   <a class="stop" href="#day3"><i></i><b>DAY 3 · 12/27(일)</b><strong>체크아웃 12:00</strong><span>쇼잔 정원 → 오사카 15:00 체크인</span></a>
+  </div>
+ </div>
+</header>
+
+<nav class="links" aria-label="섹션"><div class="scroll">
+ <a href="#glance">한눈에</a><a href="#book">예약할 것</a><a href="#pack">챙길 것</a><a href="#day1">DAY 1</a><a href="#day2">DAY 2</a><a href="#day3">DAY 3</a><a href="#taxi">택시비</a><a href="#hours">영업시간</a><a href="#addr">주소</a>
+</div></nav>
+
+<main>
+<section class="band" id="glance"><div class="wrap">
+ <h2>한눈에 보기</h2>
+ <p class="lead">첫날은 오후에 가게를 돌고 MOTOI 디너, 둘째 날은 오하라와 고쇼, 셋째 날은 정원 산책 후 오사카로.</p>
+ <div class="grid3" id="glanceGrid"></div>
+</div></section>
+
+<section class="band" id="book" style="background:var(--pan)"><div class="wrap">
+ <h2>미리 예약할 것</h2>
+ <p class="lead">체크하면 이 브라우저에 저장돼요.</p>
+ <ul class="res" id="resList"></ul>
+ <p class="note"><b>예약 필요 없음:</b> 교토 고쇼(일반 관람 무료) · 산젠인 · 호센인 · 교세라미술관(건물·정원) · oud. · Maana Living · D&amp;D · 쇼잔 정원(룸키 제시)</p>
+</div></section>
+
+<section class="band" id="pack"><div class="wrap split">
+ <div class="box">
+  <h3>챙길 것</h3>
+  <ul>
+   <li><b>두꺼운 양말</b>: 산젠인·호센인·고쇼 모두 신발 벗고 차가운 마루와 다다미 위를 걸음</li>
+   <li><b>방한</b>: 오하라는 시내보다 춥고 이 시기엔 눈이 올 수도 있음</li>
+   <li><b>현금</b>: 오하라 쪽은 ATM·편의점이 거의 없음. 절 입장료도 현금이 편함</li>
+   <li><b>수영복</b>: ROKU 온천 수영장 (월도프 실내 수영장도)</li>
+  </ul>
+ </div>
+ <div class="box warn">
+  <h3>25일에 빠지는 곳</h3>
+  <ul>
+   <li><b>가와이 간지로 기념관</b>: 해마다 겨울 휴관(12/24경~1/7경)이라 이번 여행엔 못 감</li>
+   <li><b>교토 고쇼</b>: 겨울엔 15:20이 마지막 입장이라 첫날엔 불가 → 26일 오후로 옮김</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band dayhead" id="day1"><div class="wrap"><span class="d">DAY 1 · 12/25(금)</span><h2>도착 · 공방과 편집숍 · MOTOI</h2></div></section>
+<section class="band"><div class="wrap">
+ <ol class="tl" id="tl1"></ol>
+ <h3>이럴 땐 이렇게</h3>
+ <div class="tw"><table class="stack"><thead><tr><th>이럴 땐</th><th>이렇게</th></tr></thead><tbody id="ifs"></tbody></table></div>
+</div></section>
+
+<section class="band dayhead" id="day2"><div class="wrap"><span class="d">DAY 2 · 12/26(토)</span><h2>오하라 · 교토 고쇼</h2></div></section>
+<section class="band"><div class="wrap">
+ <ol class="tl" id="tl2"></ol>
+ <div class="box" style="margin-top:24px">
+  <h3>26일 점심 후보</h3>
+  <ul>
+   <li><b>시노 쇼몬 志野 松門</b>: 150년 된 고택에서 먹는 오하라 채소 정식(一汁八菜, 2,310엔). 산젠인 참배길, 버스정류장에서 5분. 11시 오픈, 12시쯤이면 품절되기도 함</li>
+   <li><b>대안</b>: 오하라 명물 미소나베(大原の里), 유바 요리(魚山園). 시노 쇼몬이 휴무거나 품절이면</li>
+  </ul>
+ </div>
+ <h3>26일 저녁 후보 · ROKU 근처 · 둘이 20만원 안쪽</h3>
+ <div class="dinner" id="dinner"></div>
+ <p class="note">둘이 예산은 100엔 = 약 850원 기준, 음료 몇 잔 포함한 대략치. 26일(토)은 연말 주말이라 예약이 빨리 찰 수 있음.</p>
+</div></section>
+
+<section class="band dayhead" id="day3"><div class="wrap"><span class="d">DAY 3 · 12/27(일)</span><h2>쇼잔 정원 · 오사카로</h2></div></section>
+<section class="band"><div class="wrap">
+ <ol class="tl" id="tl3"></ol>
+ <p class="note">고쇼를 26일에 못 갔으면 27일 오전에 가도 됨 (일요일도 개관, 월요일·12/28~1/4 휴관). 지금 자신전(紫宸殿)이 보수 중이라 일부는 가려져 있을 수 있음.</p>
+</div></section>
+
+<section class="band" id="taxi" style="background:var(--pan)"><div class="wrap">
+ <h2>택시비 예상: 3일 약 3만~3만 7천엔</h2>
+ <p class="lead">1대 기준. 하루카·버스·JR은 별도.</p>
+ <div class="tw"><table><thead><tr><th>날짜</th><th>구간</th><th class="num">예상 요금</th><th>비고</th></tr></thead><tbody id="taxiRows"></tbody></table></div>
+ <p class="note">교토 시내 택시는 기본 0.9km 500엔, 이후 255m마다 100엔. 막혀서 서 있는 시간에도 요금이 올라가니 위쪽 금액으로 잡기. 공항 → 교토역 택시는 약 43,000엔이라 하루카가 훨씬 나음.</p>
+</div></section>
+
+<section class="band" id="hours"><div class="wrap">
+ <h2>영업시간 · 휴무 체크</h2>
+ <p class="lead">빨간 글씨는 출발 전에 한 번 더 확인할 곳.</p>
+ <div class="tw"><table class="stack"><thead><tr><th>장소</th><th>영업시간</th><th>휴무</th><th>이번 일정</th></tr></thead><tbody id="hourRows"></tbody></table></div>
+</div></section>
+
+<section class="band" id="addr" style="background:var(--pan)"><div class="wrap">
+ <h2>택시 기사님께 보여줄 주소</h2>
+ <p class="lead">누르면 화면 가득 크게 보여요.</p>
+ <div class="addr" id="addrGrid"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">2026년 12월 8일 기준 정보 · 영업시간과 휴무는 출발 전에 한 번 더 확인</div></footer>
+</main>
+
+<div class="show" id="show" role="dialog" aria-modal="true" aria-labelledby="showN">
+ <div class="n" id="showN"></div>
+ <div class="j" id="showJ" lang="ja"></div>
+ <div class="bt"><button class="p" id="copyB" type="button">주소 복사</button><button id="closeB" type="button">닫기</button></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const glance=[
+ {d:"12/25(금)",t:"도착 · 편집숍 · MOTOI",a:"간사이공항 10:45 → 하루카 → ROKU",p:"교세라미술관 · oud. · Maana Living · D&D · KYO AMAHARE",e:"MOTOI 18:30 (예약 완료)"},
+ {d:"12/26(토)",t:"오하라 · 고쇼",a:"조식 → 오하라 산젠인 · 호센인",p:"점심 시노 쇼몬 → 교토 고쇼 → ROKU 휴식",e:"우오타케 추천 (예약 필요)"},
+ {d:"12/27(일)",t:"정원 · 오사카로",a:"조식 → 쇼잔 정원 산책",p:"12:00 체크아웃 → 오사카 이동 → 15:00 월도프 체크인",e:"오사카"}];
+$("glanceGrid").innerHTML=glance.map(g=>`<div class="card"><span class="d">${g.d}</span><h3>${g.t}</h3><div class="slot"><em>오전</em><div>${g.a}</div></div><div class="slot"><em>오후</em><div>${g.p}</div></div><div class="slot"><em>저녁</em><div class="hl">${g.e}</div></div></div>`).join("");
+
+const res=[
+ {id:"motoi",n:"MOTOI 12/25 18:30",h:"예약 완료",m:"수·목 휴무, 25일은 금요일이라 OK",def:true},
+ {id:"dinner26",n:"12/26 저녁 (우오타케 추천)",h:"핫페퍼·히토사라 온라인 예약 또는 전화. 연말 토요일이라 일찍",m:"막히면 유타카 → 다케사료 → 한베 순서로. 둘이 20만원 안쪽"},
+ {id:"haruka",n:"JR 하루카 (공항 → 교토)",h:"외국인 할인 편도 2,700엔, JR 서일본 사이트에서 QR 티켓 구매",m:"크리스마스라 미리 사두기. 탑승 3분 전까지 QR 사용 시작"},
+ {id:"roku",n:"ROKU 요청사항",h:"힐튼 앱/이메일로 얼리체크인 · 가든룸 요청",m:"쇼잔 정원 무료입장 여부도 같이 물어보기"},
+ {id:"vjw",n:"Visit Japan Web",h:"입국심사 QR 미리 등록",m:"크리스마스 오전 공항 혼잡 대비"},
+ {id:"amahare",n:"KYO AMAHARE 안쪽 찻집(居雨)",h:"차 코스는 TableCheck 예약 · 선결제",m:"25일은 30분이라 가게만 볼 예정이면 생략",opt:true}];
+let saved={};try{saved=JSON.parse(localStorage.getItem("kyoto-res")||"{}")}catch(e){}
+const isOn=r=>r.id in saved?saved[r.id]:!!r.def;
+$("resList").innerHTML=res.map(r=>`<li class="${isOn(r)?"done":""}"><input type="checkbox" id="r-${r.id}" data-id="${r.id}" ${isOn(r)?"checked":""}><label for="r-${r.id}">${r.n}${r.opt?'<span class="tag opt">선택</span>':(r.def?"":'<span class="tag">할 일</span>')}</label><p class="how">${r.h}</p><p class="memo">${r.m}</p></li>`).join("");
+$("resList").addEventListener("change",e=>{const c=e.target;if(!c.dataset.id)return;saved[c.dataset.id]=c.checked;c.closest("li").classList.toggle("done",c.checked);try{localStorage.setItem("kyoto-res",JSON.stringify(saved))}catch(err){}});
+
+const tl=(rows)=>rows.map(r=>`<li class="${r.k?"key":""}"><div class="time">${r.t}${r.s?`<small>${r.s}</small>`:""}</div><div><div class="pl">${r.p}</div>${r.v&&r.v!=="—"?`<span class="mv">${r.v}</span>`:""}<p class="mm">${r.m}</p></div></li>`).join("");
+$("tl1").innerHTML=tl([
+ {t:"10:45",p:"간사이공항 도착",v:"—",m:"입국·짐 찾기 약 1시간. 점심은 공항이나 하루카 안에서 간단히 (디너가 코스)"},
+ {t:"12:00",s:"경",p:"JR 하루카 → 교토역",v:"약 80분",m:"13:20~13:30 교토역 도착"},
+ {t:"14:15",p:"ROKU KYOTO 체크인",v:"교토역에서 택시 35~40분",m:"얼리체크인 되면 짐만 풀고 14:35 출발 (15분 안에!). 나갈 택시는 프런트에 미리 부탁"},
+ {t:"15:05",p:"교토시교세라미술관",v:"택시 약 30분",m:"건물·정원 무료 관람 위주로 40분. 18시 마감"},
+ {t:"16:00",p:"oud.",v:"택시 약 15분",m:"17시 마감. 좁은 골목 끝에 입구가 있음"},
+ {t:"16:30",p:"Maana Living",v:"도보 약 10분",m:"17시 마감"},
+ {t:"17:05",p:"D&DEPARTMENT KYOTO",v:"택시 10분 (걸으면 30분)",m:"18시 마감. 붓코지(佛光寺) 경내"},
+ {t:"17:45",p:"KYO AMAHARE",v:"도보 약 10분",m:"19시 마감. 일정이 밀리면 여기서 시간을 줄이기"},
+ {t:"18:30",p:"MOTOI 디너",v:"18:20 택시 출발, 5~7분",m:"예약 18:30",k:1},
+ {t:"디너 후",p:"ROKU 복귀",v:"택시 25~30분",m:"22시 넘으면 심야 할증 20%"}]);
+$("ifs").innerHTML=[
+ ["입국이 늦어져 ROKU 출발이 15시를 넘기면","교세라미술관은 빼고 oud.로 바로 가기 (택시 약 40분). 17시에 닫는 가게가 먼저"],
+ ["앞에서 일정이 밀리면","KYO AMAHARE에서 머무는 시간을 줄이기. 18:20에는 MOTOI로 출발"],
+ ["교세라미술관 → oud. 걸어갈까?","약 3km·40분이라 비추 → 택시 15분(약 1,500엔)"],
+ ["조금이라도 걷고 싶으면","Maana Living → D&D 구간 (고조대교 건너 약 30분). 대신 D&D는 30분만"],
+ ["ROKU에서 택시 잡기","지나가는 택시가 거의 없음 → 프런트에 호출 부탁, 또는 GO·Uber 앱"]].map(r=>`<tr><td><b style="white-space:normal">${r[0]}</b></td><td>${r[1]}</td></tr>`).join("");
+$("tl2").innerHTML=tl([
+ {t:"07:30",p:"ROKU 조식",v:"—",m:"조식은 7~11시"},
+ {t:"08:30",p:"ROKU 출발",v:"택시 40분 안팎",m:"6,500~7,500엔. 현금 챙기기 (오하라엔 ATM·편의점이 거의 없음)"},
+ {t:"09:10",p:"산젠인",v:"—",m:"9시 오픈 직후가 제일 한산. 1시간"},
+ {t:"10:20",p:"호센인",v:"도보 약 5분",m:"말차·화과자 포함 900엔. 액자 정원 보며 40분"},
+ {t:"11:05",p:"점심 · 시노 쇼몬",v:"도보 약 10분",m:"11시 오픈. 야사이 8찬 런치는 12시 전후 품절이 잦아서 일찍"},
+ {t:"12:15",p:"교토버스 17번 → 데마치야나기",v:"약 35분",m:"내려서 고쇼까지 도보 15분 또는 택시 5분"},
+ {t:"13:15",p:"교토 고쇼",v:"—",m:"15:20 입장 마감. 무료, 예약 없이 입장. 1시간"},
+ {t:"14:30",p:"ROKU 복귀 · 휴식",v:"택시 15~20분",m:"온천 수영장에서 몸 녹이기"},
+ {t:"17:30",s:"부터",p:"저녁 (아래 후보 중 선택)",v:"우오타케면 택시 10분 안팎",m:"둘이 20만원 안쪽 후보로 골라둠"}]);
+$("dinner").innerHTML=[
+ {k:"① 추천 · 와라텐진 근처",n:"우오타케",j:"割烹うおたけ",d:"3대째 이어오는 교토 요리 갓포. 주인이 매일 시장에서 생선·채소를 직접 고름. 요리에 맞춘 깔끔한 사케 위주. 개별실 있음",o:"17:30~21:00 입장",c:"목요일, 넷째 수요일",p:"디너 평균 1인 8,000엔",b:"약 16~17만원",top:1},
+ {k:"② 아늑함 · 긴카쿠지 쪽",n:"유타카",j:"京料理 柚多香",d:"부부가 운영하는 가정적인 분위기의 교토 가이세키. 계절 솥밥이 나오는 코스",o:"17:30~ (L.O. 19:00)",c:"목·금",p:"가이세키 '쓰키' 9,000엔",b:"약 18~19만원"},
+ {k:"③ 가성비 · 도지인 근처",n:"다케사료",j:"割烹 竹茶寮",d:"두부 요리가 있는 갓포. 개별실 있음. 늦게까지 영업",o:"17:00~22:00 (L.O. 21:30)",c:"비정기",p:"디너 평균 1인 6,000엔",b:"약 13만원"},
+ {k:"④ 가성비 · 시치쿠",n:"기타야마 한베",j:"北山はんべぇ",d:"부부가 운영하는 교토 요리집. 단바 소고기·근처 농가 채소 코스",o:"17:30~22:00",c:"셋째 목요일",p:"코스 6,000엔 / 9,000엔",b:"약 13~19만원"}
+ ].map(x=>`<div class="card${x.top?" top":""}"><span class="k">${x.k}</span><h3>${x.n} <span class="ja" lang="ja">${x.j}</span></h3><p>${x.d}</p><dl><dt>영업</dt><dd>${x.o}</dd><dt>휴무</dt><dd>${x.c}</dd><dt>가격</dt><dd>${x.p}</dd><dt>둘이</dt><dd class="hl">${x.b}</dd></dl></div>`).join("");
+$("tl3").innerHTML=tl([
+ {t:"08:00",p:"ROKU 조식",v:"—",m:"여유 있게"},
+ {t:"09:30",p:"쇼잔 정원 산책",v:"도보 약 5분",m:"룸키 보여주면 무료 입장(체크인 때 확인). 정원 딸린 방이면 방에서도 즐기기"},
+ {t:"10:30",p:"온천 수영장 · 짐 정리",v:"—",m:"마지막으로 한 번 더"},
+ {t:"12:00",p:"체크아웃 → 교토역",v:"택시 35~40분",m:"4,500~5,500엔"},
+ {t:"13:00",p:"교토역 → 오사카역",v:"JR 신쾌속 약 30분",m:"짐이 많으면 ROKU에서 월도프까지 택시 직행도 가능 (약 1시간, 2만 3천~2만 6천엔 추정)"},
+ {t:"13:45",p:"점심 · 오사카역 주변",v:"—",m:"그랜드 프런트 오사카 등"},
+ {t:"15:00",p:"월도프 아스토리아 오사카",v:"오사카역 바로 옆",m:"체크인 15시부터",k:0}]);
+
+const taxi=[
+ ["25일","교토역 → ROKU","4,500~5,500엔",""],["","ROKU → 교세라미술관","4,000~5,000엔",""],["","교세라미술관 → oud.","1,500~1,800엔",""],["","Maana Living → D&D","1,200~1,400엔","걸으면 0엔"],["","KYO AMAHARE → MOTOI","700~900엔",""],["","MOTOI → ROKU","3,000~3,500엔","22시 이후 +20%"],
+ ["26일","ROKU → 오하라","6,500~7,500엔","돌아올 땐 버스"],["","데마치야나기 → 고쇼 → ROKU","2,500~3,500엔","고쇼까지 걸으면 더 쌈"],["","ROKU ↔ 저녁 식당 왕복","2,000~3,000엔","가게에 따라 다름"],
+ ["27일","ROKU → 교토역","4,500~5,500엔","월도프 직행이면 2만엔대"]];
+$("taxiRows").innerHTML=taxi.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="num">${r[2]}</td><td>${r[3]}</td></tr>`).join("")+`<tr class="total"><td>합계</td><td>3일 택시비 (1대 기준)</td><td class="num">약 3만~3만 7천엔</td><td>하루카·버스·JR 별도</td></tr>`;
+
+const hrs=[
+ ["ROKU KYOTO","체크인 15:00 · 체크아웃 12:00","—","얼리체크인 요청",2],["교세라미술관","10:00~18:00 (입장 17:30)","월요일, 12/28~1/2","25일 OK"],["oud.","11:00~17:00","수요일 + 비정기 휴무","인스타 확인",2],["Maana Living","10:00~17:00","매일 영업","25일 OK"],["D&DEPARTMENT","11:00~18:00","수요일","25일 OK"],["KYO AMAHARE","~19:00","확인 필요","확인",2],["MOTOI","디너 18:00~","수·목요일","25일 OK"],["산젠인","9:00~16:30 (12~2월)","연중무휴","26일 OK"],["호센인","9:00~17:00 (입장 16:30)","연중무휴","26일 OK"],["교토 고쇼","9:00~16:00 (입장 15:20)","월요일, 12/28~1/4","26·27일 OK"],["우오타케","17:30~21:00 입장","목요일, 넷째 수요일","26일 OK (연말 영업 확인)",2],["유타카","17:30~ (L.O. 19:00)","목·금요일","26일 OK"],["시노 쇼몬","11:00~","확인 필요","확인",2],["가와이 간지로 기념관","10:00~17:00","겨울 휴관 12/24경~1/7경","이번엔 못 감",2]];
+$("hourRows").innerHTML=hrs.map(r=>`<tr><td><b style="white-space:normal">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="${r[4]?"no":"ok"}">${r[3]}</td></tr>`).join("");
+
+const addr=[
+ ["ROKU KYOTO","京都府京都市北区衣笠鏡石町44-1"],["교토시교세라미술관","京都府京都市左京区岡崎円勝寺町124"],["oud.","京都府京都市東山区慈法院庵町588-9"],["Maana Living","京都府京都市東山区妙法院前側町427-19"],["D&DEPARTMENT KYOTO","京都府京都市下京区高倉通仏光寺下ル新開町397 本山佛光寺内"],["KYO AMAHARE","京都府京都市中京区蛸薬師通柳馬場東入油屋町127"],["MOTOI","京都府京都市中京区富小路通二条下ル俵屋町186"],["산젠인","京都府京都市左京区大原来迎院町540 三千院"],["호센인","京都府京都市左京区大原勝林院町187 宝泉院"],["교토 고쇼 (입구 清所門)","京都御所 清所門 京都府京都市上京区京都御苑3"],["우오타케","京都府京都市北区平野宮西町66 割烹うおたけ"],["다케사료","京都府京都市北区等持院中町26 割烹 竹茶寮"],["한베","京都府京都市北区紫竹東栗栖町58-1 北山はんべぇ"],["월도프 아스토리아 오사카","大阪府大阪市北区大深町5-54 グラングリーン大阪 南館"]];
+$("addrGrid").innerHTML=addr.map((a,i)=>`<button class="ad" type="button" data-i="${i}"><b>${a[0]}</b><span lang="ja">${a[1]}</span></button>`).join("");
+const show=$("show");let cur=null,last=null;
+$("addrGrid").addEventListener("click",e=>{const b=e.target.closest(".ad");if(!b)return;last=b;cur=addr[+b.dataset.i];$("showN").textContent=cur[0];$("showJ").textContent=cur[1];$("copyB").textContent="주소 복사";show.classList.add("on");$("closeB").focus()});
+const close=()=>{show.classList.remove("on");if(last)last.focus()};
+$("closeB").addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&show.classList.contains("on"))close()});
+$("copyB").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(cur[1]);$("copyB").textContent="복사됨"}catch(err){$("copyB").textContent="복사 안 됨: 길게 눌러 선택"}});
+}
+</script>
+</body>
+</html>
